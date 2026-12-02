@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Líbím se mu/jí? — osobní analýza</title>
+<style>
+:root{--bg:#fff;--ink:#4c4652;--muted:#8b8491;--pink:#e88db8;--pink2:#f8d9e8;--purple:#b7a0d8;--card:#fff;--line:#f0e9f1;--accent:#b28acb;--theme:#d78db7;--theme-soft:#fff1f8;--theme-border:#f4dce9;--theme-deep:#a85e89}
+body.theme-boy{--theme:#76a9df;--theme-soft:#eff6ff;--theme-border:#dceaf8;--theme-deep:#4d83bc;--accent:#8eabd1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff 0%,#fff 60%,#fcf9fd 100%);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:42px 20px 18px;text-align:center;position:relative;overflow:hidden}header:before,header:after{display:none}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#a78ab4;font-weight:700}
+h1{font-size:clamp(32px,6vw,52px);margin:12px 0;letter-spacing:-.04em;color:#66576d}header p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}.notice{border:1px solid #eee4f1;background:linear-gradient(110deg,#fff9fd,#fbf8ff);padding:15px 18px;border-radius:18px;color:#806b87;font-size:14px;line-height:1.55;margin-bottom:20px}
+.progress-shell{height:8px;background:#f0e8f4;border-radius:10px;overflow:hidden;margin:16px 0 8px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--theme),#bba7db);transition:width .25s;border-radius:10px}
+.progress-label{font-size:12px;color:var(--muted);text-align:right}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:24px;padding:24px;margin:16px 0;box-shadow:0 7px 24px rgba(100,75,120,.06)}
+h2{font-size:20px;margin:0 0 8px;color:#65586d}.sub{color:var(--muted);margin:0 0 18px;line-height:1.55}
+.question{padding:19px 0;border-top:1px solid #f5eef6}.question:first-of-type{border-top:0}.question h3{font-size:16px;margin:0 0 12px;font-weight:650;color:#5d5364}
+.options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:10px;background:#fdfbfe;border:1px solid #f0e8f3;padding:11px 12px;border-radius:13px;cursor:pointer;line-height:1.4;font-size:14px;transition:.15s}.option:hover{border-color:var(--theme);background:var(--theme-soft)}.option:has(input:checked){border-color:var(--theme);background:var(--theme-soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--theme) 15%,transparent)}.option input{accent-color:var(--theme);margin-top:3px}
+select,textarea{width:100%;border:1px solid var(--theme-border);background:#fdfbfe;border-radius:12px;padding:12px;color:var(--ink);font:inherit}textarea{min-height:110px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.btn{border:0;border-radius:999px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-1px);filter:saturate(1.05)}.primary{color:white;background:linear-gradient(100deg,var(--theme),#b9a2d9);box-shadow:0 5px 16px color-mix(in srgb,var(--theme) 25%,transparent)}.secondary{background:#fff;border:1px solid var(--line);color:#786b81}
+#startCard{background:linear-gradient(180deg,#fff,#fdfaff);border:1px solid #f0e8f3;border-radius:24px;margin-top:22px;box-shadow:0 7px 24px rgba(100,75,120,.05)}.gender-choice{max-width:520px!important}.gender-button{background:#fff;border:1px solid transparent;padding:16px 10px;font:inherit;font-weight:750;font-size:clamp(28px,6vw,42px);cursor:pointer;transition:transform .15s,background .15s,border .15s;border-radius:18px;min-width:42%;}.gender-button:hover{transform:translateY(-2px);background:#fdf9ff}.gender-button.girl{color:#e36da7;border-color:#f5dce9}.gender-button.boy{color:#4d93df;border-color:#deebf9}
+.result{display:none}.result h2{font-size:26px}.summary{background:linear-gradient(135deg,var(--theme-soft),#f7f3ff);border:1px solid var(--theme-border);border-radius:18px;padding:18px;margin:16px 0;line-height:1.65}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result-item{border:1px solid var(--line);border-radius:16px;padding:15px;background:linear-gradient(180deg,#fff,#fdfbfe)}.result-item strong{display:block;margin-bottom:6px;color:#625568}.result-item p{margin:0;color:#786b81;font-size:14px;line-height:1.55}
+.tag{display:inline-block;border-radius:999px;background:var(--theme-soft);border:1px solid var(--theme-border);color:var(--theme-deep);padding:5px 9px;font-size:12px;font-weight:700;margin-bottom:8px}
+footer{text-align:center;color:#aaa1ae;font-size:12px;margin:22px 0}
+.result-notice{margin:22px 2px 4px;padding:12px 15px;border:1px solid #eee8f2;border-radius:14px;background:#faf9fc;color:#93899a;font-size:12.5px;line-height:1.55;text-align:center}
+.result-notice b{color:#82758b}
+@media(max-width:620px){.card{padding:18px}.result-grid{grid-template-columns:1fr}header{padding-top:36px}#startCard{padding:18px 10px 24px!important}.gender-choice{gap:10px!important}.gender-button{min-width:0;flex:1;padding:15px 5px}}
+
+/* --- Full questionnaire visual refresh --- */
+:root{
+ --theme:#d978a9; --theme-soft:#fff2f8; --theme-border:#f4d8e7; --theme-deep:#a95382;
+ --accent:#b9a2d8; --ink:#53495a; --muted:#8d8294; --line:#eee5f2;
+}
+body.theme-boy{
+ --theme:#75a7df; --theme-soft:#eff6ff; --theme-border:#d8e8f8; --theme-deep:#477eae;
+ --accent:#9ab8df;
+}
+body.theme-girl{
+ --theme:#df86b2; --theme-soft:#fff1f8; --theme-border:#f5d6e6; --theme-deep:#ad5b88;
+ --accent:#c5a5dc;
+}
+body{background:radial-gradient(ellipse at 12% 0%,#fcf5ff 0,transparent 30%),linear-gradient(180deg,#fff 0%,#fff 58%,#faf7fd 100%)}
+header{padding-bottom:28px}
+header .eyebrow{display:inline-block;padding:7px 13px;border-radius:999px;background:#f8f1fb;border:1px solid #eee2f4;color:#9276a4}
+header h1{color:#66576e;text-shadow:0 2px 0 #f7effa}
+.wrap{max-width:880px}
+.notice{background:linear-gradient(120deg,#fff9fc,#f9f6ff);border-color:#eee1f2;box-shadow:0 5px 18px rgba(139,103,156,.05);border-radius:20px}
+#startCard{background:linear-gradient(145deg,#fff 55%,#fcf7ff);border:1px solid #eee4f3;box-shadow:0 12px 32px rgba(143,106,160,.08);padding:30px 18px!important}
+.gender-button{box-shadow:0 5px 14px rgba(135,104,155,.05)}
+.card{background:linear-gradient(160deg,#fff 65%,#fdfaff);border:1px solid #eee6f2;border-radius:26px;padding:25px;box-shadow:0 10px 28px rgba(117,87,139,.065);margin:20px 0}
+.card>h2{display:flex;align-items:center;gap:10px;font-size:21px;color:#67556f}
+.card>h2:before{content:'✦';display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#f7effb;color:#b292c8;font-size:16px;flex:none}
+.card>.sub{padding-left:44px;margin-bottom:20px}
+.question{border:1px solid #f0e8f3;border-radius:18px;padding:16px;margin:14px 0;background:linear-gradient(135deg,#fff,#fdfbff);box-shadow:0 3px 12px rgba(128,99,144,.025)}
+.question h3{display:flex;align-items:flex-start;gap:10px;line-height:1.45;color:#5b5063;font-size:15.5px;margin-bottom:13px}
+#quiz{counter-reset:question}
+#quiz .question:has(input[type=radio]){counter-increment:question}
+#quiz .question:has(input[type=radio]) h3:before{content:counter(question);display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:9px;background:var(--theme-soft);border:1px solid var(--theme-border);color:var(--theme-deep);font-size:13px;font-weight:800}
+.options{gap:9px}
+.option{background:#fff;border:1px solid #eee8f2;border-radius:14px;padding:12px 13px;color:#6b6172;box-shadow:0 2px 7px rgba(100,75,120,.025)}
+.option:hover{background:var(--theme-soft);border-color:color-mix(in srgb,var(--theme) 50%,white);transform:translateY(-1px)}
+.option:has(input:checked){background:linear-gradient(110deg,var(--theme-soft),#faf7ff);border-color:var(--theme);box-shadow:0 0 0 2px color-mix(in srgb,var(--theme) 12%,transparent),0 4px 12px rgba(130,100,150,.06);color:#62536d}
+.option input{width:16px;height:16px;flex:none}
+select,textarea,input[type=text]{background:linear-gradient(180deg,#fff,#fdfaff);border-color:#eee4f2;box-shadow:inset 0 1px 3px rgba(100,75,120,.025)}
+textarea:focus,select:focus,input[type=text]:focus{outline:2px solid color-mix(in srgb,var(--theme) 25%,white);border-color:var(--theme)}
+.progress-shell{height:9px;background:#f1eaf5;border:1px solid #eee5f2}
+.progress{background:linear-gradient(90deg,var(--theme),#bba5d7,#d8c6e8)}
+.progress-label{font-weight:650;color:#96859f}
+.btn{box-shadow:0 4px 12px rgba(100,75,120,.05)}
+.secondary{background:linear-gradient(#fff,#fcfaff);border-color:#eee5f2}
+.result-item{background:linear-gradient(145deg,#fff,var(--theme-soft));border-color:var(--theme-border);box-shadow:0 5px 16px rgba(120,90,145,.04)}
+.summary{box-shadow:0 5px 18px rgba(120,90,145,.04)}
+footer{padding:10px 18px 22px}
+@media(max-width:620px){.card{padding:16px}.question{padding:13px;margin:11px 0}.card>.sub{padding-left:0}.option{padding:11px}.card>h2{font-size:19px}}
+
+
+/* Home chooser and guided paths */
+.mode-card-wrap{margin:22px 0;padding:clamp(20px,4vw,34px);border:1px solid #eee5f2;border-radius:26px;background:linear-gradient(145deg,#fff,#fcf8ff);box-shadow:0 12px 30px rgba(130,100,150,.07);text-align:center}
+.start-heading{font-size:clamp(23px,4vw,29px);color:#67566f;margin:0 0 8px}.start-sub{color:var(--muted);line-height:1.55;margin:0 auto 24px;max-width:620px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;text-align:left}
+.mode-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:220px;border-radius:20px;padding:20px 17px;border:1px solid #eee6f3;background:#fff;cursor:pointer;text-align:left;font:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
+.mode-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(125,94,146,.1)}.mode-card strong{font-size:16px;line-height:1.4;color:#5f5269}.mode-card small{font-size:13px;line-height:1.55;color:#8a7e92}.mode-icon{font-size:26px}.mode-cta{margin-top:auto;font-size:13px;font-weight:750}
+.mode-pink{background:linear-gradient(160deg,#fff,#fff6fa);border-color:#f4dce9}.mode-pink .mode-cta{color:#bb6794}.mode-purple{background:linear-gradient(160deg,#fff,#faf6ff);border-color:#e9def4}.mode-purple .mode-cta{color:#9877b3}.mode-blue{background:linear-gradient(160deg,#fff,#f5f9ff);border-color:#dfeafa}.mode-blue .mode-cta{color:#648fc4}
+.chooser-card .gender-choice{display:flex;justify-content:center;gap:18px;margin:25px auto;max-width:520px}.chooser-card .gender-button{flex:1}.guided-card textarea{min-height:180px}.guided-result{border:1px solid #e8def2;border-radius:18px;padding:17px;background:linear-gradient(135deg,#fff9fc,#f8f5ff);line-height:1.65;color:#75677f;white-space:pre-wrap}.guided-result h3{margin:0 0 8px;color:#685772}.guided-result .prompt-box{padding:12px;background:white;border:1px solid #eee5f2;border-radius:12px;margin:12px 0;font-size:14px;white-space:pre-wrap}
+@media(max-width:700px){.mode-grid{grid-template-columns:1fr}.mode-card{min-height:unset}.chooser-card .gender-choice{gap:10px}.mode-card-wrap{padding:20px 15px}}
+
+
+/* Polished questionnaire sections: clearer, card-based layout */
+#testContent > #quiz > .card{
+  position:relative;overflow:hidden;padding:clamp(18px,3vw,26px);
+  border-radius:26px;background:linear-gradient(160deg,#fff 0%,#fff 72%,var(--theme-soft) 100%);
+  border:1px solid var(--theme-border);box-shadow:0 10px 26px color-mix(in srgb,var(--theme) 8%,transparent);
+}
+#testContent > #quiz > .card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--theme),#c5a5dc,transparent);opacity:.75}
+#testContent > #quiz > .card > h2{display:flex;align-items:center;gap:11px;font-size:clamp(19px,3vw,22px);margin:2px 0 8px}
+#testContent > #quiz > .card > h2:before{content:"✦";display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:var(--theme-soft);border:1px solid var(--theme-border);color:var(--theme-deep);font-size:15px}
+#testContent > #quiz > .card > .sub{padding:0;margin:0 0 18px 49px;font-size:13.5px;line-height:1.55}
+#testContent .question{border-radius:20px;margin:15px 0;padding:16px;background:linear-gradient(145deg,#fff 55%,var(--theme-soft));border:1px solid color-mix(in srgb,var(--theme-border) 82%,white);box-shadow:0 4px 14px rgba(100,75,120,.035)}
+#testContent .question h3{font-size:15px;line-height:1.5;margin:0 0 13px;color:#625568;font-weight:700}
+#testContent .question:has(input[type=radio]) h3:before{width:29px;height:29px;border-radius:10px;background:var(--theme-soft);border:1px solid var(--theme-border);color:var(--theme-deep);font-size:12px}
+#testContent .options{gap:8px}
+#testContent .option{border-radius:15px;padding:12px 14px;min-height:46px;background:#fff;border:1px solid #eee8f2;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+#testContent .option:hover{transform:translateY(-1px)}
+#testContent .option:has(input:checked){border-color:var(--theme);background:linear-gradient(110deg,var(--theme-soft),#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--theme) 12%,transparent)}
+#testContent .question input[type=text],#testContent .question textarea{border-radius:15px;padding:13px 15px;background:#fff}
+#testContent .question textarea{min-height:130px}
+#testContent .question:not(:has(input[type=radio])) h3:before{content:"✎";display:inline-grid;place-items:center;flex:none;width:29px;height:29px;border-radius:10px;background:var(--theme-soft);border:1px solid var(--theme-border);color:var(--theme-deep);font-size:13px}
+@media(max-width:620px){#testContent > #quiz > .card{padding:16px;border-radius:22px}#testContent > #quiz > .card > .sub{margin-left:0}#testContent .question{padding:13px;border-radius:17px}#testContent .option{padding:11px 12px}}
+
+
+/* Advice scenario chooser */
+#adviceExamples{display:none;margin:16px 0 14px;padding:15px;border-radius:20px;background:linear-gradient(145deg,#faf6ff,#f4efff);border:1px solid #e6daf7}
+#adviceExamples .examples-title{font-weight:750;color:#6b5290;margin:0 0 5px}
+#adviceExamples .examples-hint{font-size:13px;color:#81738e;margin:0 0 12px}
+#adviceExamples .scenario-list{display:grid;grid-template-columns:1fr;gap:8px}
+#adviceExamples .scenario-btn{display:block;text-align:left;border:1px solid #e6dcf3;background:#fff;border-radius:14px;padding:11px 13px;color:#5e4d72;font:inherit;cursor:pointer;transition:.15s}
+#adviceExamples .scenario-btn:hover{border-color:#bba2dc;background:#fbf9ff;transform:translateY(-1px)}
+#adviceExamples .scenario-btn.selected{border-color:#a98bcf;background:#f0e7fc;box-shadow:0 0 0 2px #e6d9f6}
+#adviceExamples .scenario-btn strong{display:block;font-size:14px;margin-bottom:3px}
+#adviceExamples .scenario-btn span{display:block;font-size:12.5px;line-height:1.45;color:#82758f}
+@media(min-width:650px){#adviceExamples .scenario-list{grid-template-columns:1fr 1fr}}
+
+
+/* Name compatibility calculator */
+.namecalc{margin:0 0 20px;padding:20px;border:1px solid #f4dce9;border-radius:22px;background:linear-gradient(145deg,#fff8fc,#fff 70%);box-shadow:0 8px 24px rgba(180,105,150,.07)}
+.namecalc h3{margin:0 0 6px;color:#b4548b;font-size:21px}.namecalc p{margin:0 0 14px;color:#806c7a;line-height:1.5}
+.namecalc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.namecalc label{display:block;color:#9a6685;font-size:13px;font-weight:700;margin-bottom:5px}
+.namecalc input,.namecalc select{box-sizing:border-box;width:100%;border:1px solid #eed9e6;border-radius:12px;padding:11px 12px;font:inherit;background:white;color:#615567}
+.namecalc .calc-btn{margin-top:14px;width:100%;border:0;border-radius:13px;padding:13px;background:linear-gradient(90deg,#e77bb2,#b68bdc);color:white;font:inherit;font-weight:800;cursor:pointer}
+.namecalc-result{display:none;margin-top:15px;padding:15px;border-radius:16px;background:#fff;border:1px solid #f0dfeb;text-align:center}
+.namecalc-result .percent{font-size:38px;font-weight:900;color:#c45c97;margin:4px 0}
+.namecalc-result p{margin:8px 0}
+.namecalc-result .celebs{margin-top:12px;padding:10px;border-radius:12px;background:#fff6fb;color:#846078;font-size:13px}
+@media(max-width:620px){.namecalc-grid{grid-template-columns:1fr}}
+
+
+#nameCalcView .namecalc{margin-top:0}
+#nameCalcView .namecalc-back{border:1px solid #e8d7e8;border-radius:12px;background:#fff;padding:10px 14px;cursor:pointer;color:#8b6598;font-weight:700;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>💗 Líbím se?</h1>
+</header>
+<div class="wrap">
+  <div id="startCard" class="mode-card-wrap">
+    
+
+    <h2 class="start-heading">S čím chceš pomoct?</h2>
+    <p class="start-sub">Vyber si, co právě řešíš. Každá možnost tě zavede do jiné části.</p>
+    <div class="mode-grid">
+      <button class="mode-card mode-pink" type="button" onclick="openMode('quiz')"><span class="mode-icon">💗</span><strong>Chci zjistit, jestli se mu/jí líbím</strong><small>13 otázek o chování, kontaktu a vzájemném zájmu</small><span class="mode-cta">Spustit otázky →</span></button>
+      <button class="mode-card mode-purple" type="button" onclick="openMode('story')"><span class="mode-icon">💬</span><strong>Chci rozebrat, co se mi stalo</strong><small>Popiš konkrétní situaci, která ti vrtá hlavou, a připrav si její rozbor.</small><span class="mode-cta">Popsat situaci →</span></button>
+      <button class="mode-card mode-blue" type="button" onclick="openMode('advice')"><span class="mode-icon">🫶</span><strong>Potřebuju poradit, co dál</strong><small>Popiš, co řešíš, a připrav si otázku na radu a možné další kroky.</small><span class="mode-cta">Najít další krok →</span></button>
+    <button class="mode-card mode-pink" type="button" onclick="showNameCalcView()"><span class="mode-icon">💞</span><strong>Kalkulačka jmen</strong><small>Zadej dvě jména a zjisti jejich hravou shodu.</small><span class="mode-cta">Vyzkoušet kalkulačku →</span></button></div><div id="nameCalcView" style="display:none;margin-top:18px"><button type="button" class="namecalc-back" onclick="backToStartOptions()">← Zpět na možnosti</button><div class="namecalc" id="nameCalc">
+      <h3>💞 Kalkulačka jmen</h3>
+      <p>Zadej dvě jména, vyber pohlaví (nebo ho přeskoč) a zjisti hravý výsledek, jak se k sobě podle této kalkulačky hodíte.</p>
+      <div class="namecalc-grid">
+        <div><label for="nameOne">První jméno</label><input id="nameOne" placeholder="Např. Anna" maxlength="30"></div>
+        <div><label for="nameTwo">Druhé jméno</label><input id="nameTwo" placeholder="Např. Adam" maxlength="30"></div>
+        <div><label for="genderOne">První osoba</label><select id="genderOne"><option value="skip">Nechci vybírat</option><option value="girl">Holka</option><option value="boy">Kluk</option><option value="other">Jiná možnost</option></select></div>
+        <div><label for="genderTwo">Druhá osoba</label><select id="genderTwo"><option value="skip">Nechci vybírat</option><option value="girl">Holka</option><option value="boy">Kluk</option><option value="other">Jiná možnost</option></select></div>
+      </div>
+      <button class="calc-btn" type="button" onclick="calculateNameMatch()">💗 Spočítat kompatibilitu</button>
+      <div class="namecalc-result" id="nameCalcResult" aria-live="polite"></div>
+      <p style="font-size:12px;margin:12px 0 0;color:#9b8995">Je to jen zábavná hra se jmény — skutečnou kompatibilitu jména neurčují.</p>
+    </div></div>
+  </div>
+  <div id="genderCard" class="card chooser-card" style="display:none;text-align:center">
+    <h2>Koho máš na mysli?</h2><p class="sub">Výběr upraví formulace otázek i vyhodnocení.</p>
+    <div class="gender-choice"><button type="button" class="gender-button girl" onclick="startQuiz('girl')">Holka</button><button type="button" class="gender-button boy" onclick="startQuiz('boy')">Kluk</button></div>
+    <button class="btn secondary" type="button" onclick="backHome()">← Zpět k výběru</button>
+  </div>
+  <div id="storyContent" class="card guided-card" style="display:none">
+    <h2 id="guidedTitle">💬 Rozebrat situaci</h2><p class="sub" id="guidedSubtitle">Napiš, co se stalo, a co tě na tom nejvíc zajímá.</p>
+    <div id="adviceExamples"><p class="examples-title">💡 Nevíš, co napsat? Vyber si situaci, která je ti podobná.</p><p class="examples-hint">Kliknutím se příklad vloží do textu. Můžeš ho pak upravit nebo doplnit.</p><div class="scenario-list">
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, 'Směje se mým vtipům a dobře se se mnou baví, ale nevím, jestli je to jen kamarádské, nebo jestli se mu/jí líbím.')"><strong>😄 Směje se mým vtipům</strong><span>Bavíme se spolu, ale nevím, co to znamená.</span></button>
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, 'Nevím, jestli mu/jí mám napsat jako první. Bojím se, že budu působit otravně, nebo že nebude mít zájem odpovědět.')"><strong>📱 Nevím, jestli napsat první</strong><span>Chci se ozvat, ale mám obavy z reakce.</span></button>
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, 'Ve skupině se ke mně chová jinak než když jsme sami. Nevím, jak si to vysvětlit a jak se mám zachovat.')"><strong>👥 Ve skupině se chová jinak</strong><span>O samotě je jiný/á než před ostatními.</span></button>
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, 'Je na mě milý/á, občas mi věnuje pozornost a vyhledá rozhovor, ale nevím, jestli to znamená něco víc.')"><strong>💗 Je na mě milý/á</strong><span>Nechci si jeho/její laskavost špatně vyložit.</span></button>
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, 'Jednou se ke mně chová moc hezky a jindy je odtažitý/á. Nevím, jestli mám něco udělat, nebo tomu dát čas.')"><strong>🌦️ Chvíli milý/á, chvíli odtažitý/á</strong><span>Jeho/její chování se mění a mate mě.</span></button>
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, 'Trávíme spolu čas, ale nevím, jestli mám navrhnout něco dalšího nebo jestli je lepší počkat, až se ozve sám/sama.')"><strong>🗓️ Trávíme spolu čas</strong><span>Rád/a bych věděl/a, jak udělat další krok.</span></button>
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, 'Stalo se něco konkrétního a nevím, jak na to reagovat. Potřebuju si promyslet, co říct nebo udělat dál.')"><strong>🧩 Stalo se něco konkrétního</strong><span>Potřebuju promyslet, jak reagovat.</span></button>
+      <button class="scenario-btn" type="button" onclick="chooseAdviceExample(this, '')"><strong>✍️ Jiná situace</strong><span>Začnu s prázdným textem a popíšu to po svém.</span></button>
+    </div></div>
+    <textarea id="storyText" placeholder="Popiš situaci vlastními slovy…"></textarea>
+    <div class="actions"><button class="btn primary" type="button" onclick="makeGuidedPrompt()">✨ Připravit rozbor</button><button class="btn secondary" type="button" onclick="backHome()">← Zpět</button></div>
+    <div id="guidedResult" class="guided-result" style="display:none"></div>
+  </div>
+  <div id="testContent" style="display:none">
+  <div class="progress-shell"><div class="progress" id="progress"></div></div><div class="progress-label" id="progressLabel">Vyplněno 0 z 13</div>
+  <form id="quiz">
+    <div class="card">
+      <h2>Jak se mezi vámi projevuje kontakt?</h2><p class="sub">Všímej si, jestli se o kontakt snažíte oba, nebo jestli se ozýváš hlavně ty.</p>
+      <div class="question"><h3>1. Kdo většinou začne konverzaci nebo se ozve jako první?</h3><div class="options">
+        <label class="option"><input type="radio" name="q1" value="mostlyme"> Většinou se ozvu nebo začnu já</label><label class="option"><input type="radio" name="q1" value="both"> Oba se ozýváme zhruba stejně často</label><label class="option"><input type="radio" name="q1" value="them"> Často se ozve nebo začne sám/sama</label><label class="option"><input type="radio" name="q1" value="varies"> Někdy já, někdy on/ona</label></div></div>
+      <div class="question"><h3>2. Když spolu mluvíte, jak se zapojuje?</h3><div class="options">
+        <label class="option"><input type="radio" name="q2" value="short"> Odpovídá, ale většinou se dál moc neptá</label><label class="option"><input type="radio" name="q2" value="questions"> Ptá se mě na věci a chce mě poznat</label><label class="option"><input type="radio" name="q2" value="personal"> Zajímá ho/ji, co prožívám a co si myslím</label><label class="option"><input type="radio" name="q2" value="remembers"> Pamatuje si věci, které jsem mu/jí už říkal/a</label></div></div>
+      <div class="question"><h3>3. Když jste někde spolu, všímáš si, že za tebou chodí nebo se s tebou chce bavit?</h3><div class="options">
+        <label class="option"><input type="radio" name="q3" value="notseek"> Nevypadá to, že by mě sám/sama hledal/a</label><label class="option"><input type="radio" name="q3" value="maybe"> Občas je poblíž, ale možná je to náhoda</label><label class="option"><input type="radio" name="q3" value="seek"> Přijde za mnou, začne se bavit nebo se drží poblíž</label><label class="option"><input type="radio" name="q3" value="repeated"> Často za mnou přijde, i když by mohl/a být jinde</label></div></div>
+      <div class="question"><h3>4. Usměje se na tebe nebo tě pozdraví, když se potkáte?</h3><div class="options">
+        <label class="option"><input type="radio" name="q4" value="none"> Nevšiml/a jsem si ničeho zvláštního</label><label class="option"><input type="radio" name="q4" value="occasional"> Občas se na mě podívá nebo usměje</label><label class="option"><input type="radio" name="q4" value="repeated"> Často se na mě podívá a někdy se usměje</label><label class="option"><input type="radio" name="q4" value="active"> Sám/sama se na mě často usměje nebo mě pozdraví</label><label class="option"><input type="radio" name="q4" value="unknown"> Nedokážu posoudit</label></div></div>
+      <div class="question"><h3>5. Chová se ke mně jinak než k ostatním lidem?</h3><div class="options">
+        <label class="option"><input type="radio" name="q5" value="same"> Chová se podobně ke všem</label><label class="option"><input type="radio" name="q5" value="unsure"> Možná trochu, nejsem si jistý/á</label><label class="option"><input type="radio" name="q5" value="warmer"> Ke mně je milejší, víc se ptá nebo si mě všímá</label><label class="option"><input type="radio" name="q5" value="clearly"> Je ke mně viditelně milejší nebo častěji sám/sama začne rozhovor</label><label class="option"><input type="radio" name="q5" value="compare"> Nemám možnost to porovnat</label></div></div>
+      <div class="question"><h3>6. Když se s ním/ní bavíš nebo mu/jí věnuješ pozornost, jak reaguje?</h3><div class="options">
+        <label class="option"><input type="radio" name="q6" value="neutral"> Reaguje neutrálně</label><label class="option"><input type="radio" name="q6" value="pleasant"> Odpoví příjemně, ale dál nic nerozvíjí</label><label class="option"><input type="radio" name="q6" value="engage"> Baví se dál a nechce rozhovor hned ukončit</label><label class="option"><input type="radio" name="q6" value="later"> Později za mnou sám/sama znovu přijde nebo se ozve</label></div></div>
+    </div>
+    <div class="card">
+      <h2>Komunikace a společný čas</h2><p class="sub">Silnější indicie bývají konkrétní kroky a opakovaný zájem, ne jediný moment.</p>
+      <div class="question"><h3>7. Když si píšete, jak to většinou vypadá?</h3><div class="options">
+        <label class="option"><input type="radio" name="q7" value="me"> Píšu většinou já a on/ona hlavně odpovídá</label><label class="option"><input type="radio" name="q7" value="both"> Komunikace je oboustranná, ale příležitostná</label><label class="option"><input type="radio" name="q7" value="starts"> Sám/sama mi napíše nebo najde důvod, proč si psát</label><label class="option"><input type="radio" name="q7" value="deep"> Píše dál, ptá se a navazuje na to, co říkám</label><label class="option"><input type="radio" name="q7" value="none"> Nepíšeme si</label></div></div>
+      <div class="question"><h3>8. Když si chvíli nepíšete nebo se nevidíte, ozve se sám/sama?</h3><div class="options">
+        <label class="option"><input type="radio" name="q8" value="no"> Většinou se neozve</label><label class="option"><input type="radio" name="q8" value="me"> Většinou se ozvu zase já</label><label class="option"><input type="radio" name="q8" value="sometimes"> Občas se ozve sám/sama</label><label class="option"><input type="radio" name="q8" value="often"> Sám/sama napíše a je vidět, že si chce povídat</label></div></div>
+      <div class="question"><h3>9. Chce s tebou trávit čas?</h3><div class="options">
+        <label class="option"><input type="radio" name="q9" value="no"> Zatím ne</label><label class="option"><input type="radio" name="q9" value="group"> Bavíme se hlavně ve skupině</label><label class="option"><input type="radio" name="q9" value="opportunity"> Navrhne něco společného nebo se rád/a přidá, když jsem tam</label><label class="option"><input type="radio" name="q9" value="alone"> Snaží se být se mnou i mimo skupinu, jen ve dvou</label><label class="option"><input type="radio" name="q9" value="unknown"> Nevím / zatím nebyla příležitost</label></div></div>
+      <div class="question"><h3>10. Jak se cítíš a jak se spolu bavíte, když jste osobně?</h3><div class="options">
+        <label class="option"><input type="radio" name="q10" value="distant"> Je odtažitý/á nebo si moc nemáme co říct</label><label class="option"><input type="radio" name="q10" value="normal"> Příjemně, ale stejně jako s ostatními</label><label class="option"><input type="radio" name="q10" value="flow"> Všímá si mě, bavíme se přirozeně a je nám příjemně</label><label class="option"><input type="radio" name="q10" value="nervous"> Je trochu nervózní nebo mi věnuje zvláštní pozornost</label><label class="option"><input type="radio" name="q10" value="mixed"> Jeho/její chování se mění</label></div></div>
+      <div class="question"><h3>11. Děje se to opakovaně, nebo to byla jen jedna situace?</h3><div class="options">
+        <label class="option"><input type="radio" name="q11" value="few"> Stalo se to jen jednou nebo párkrát</label><label class="option"><input type="radio" name="q11" value="irregular"> Někdy ano, někdy ne, a nejsem si jistý/á</label><label class="option"><input type="radio" name="q11" value="repeat"> Děje se to opakovaně, v různých dnech</label><label class="option"><input type="radio" name="q11" value="steady"> Je ke mně podobně milý/á a všímavý/á opakovaně</label><label class="option"><input type="radio" name="q11" value="shorttime"> Zatím je příliš brzy na posouzení</label></div></div>
+    </div>
+    <div class="card">
+      <h2>Kontext a konkrétní situace</h2><p class="sub">Tahle část pomáhá zohlednit i jiné možné důvody jeho/jejího chování.</p>
+      <div class="question"><h3>12. Může mít jeho/její chování i jiné vysvětlení?</h3><div class="options">
+        <label class="option"><input type="radio" name="q12" value="friendly"> Je takhle milý/á a kamarádský/á i k ostatním</label><label class="option"><input type="radio" name="q12" value="circumstances"> Často jsme spolu třeba ve škole nebo v jedné skupině</label><label class="option"><input type="radio" name="q12" value="bias"> Možná si některé věci vykládám tak, jak bych si přál/a</label><label class="option"><input type="radio" name="q12" value="none"> Nevidím jasné alternativní vysvětlení</label><label class="option"><input type="radio" name="q12" value="unknown"> Nevím</label></div></div>
+      <div class="question"><h3>13. Co konkrétně pro tebe udělal/a nebo jak za tebou sám/sama přišel/přišla?</h3><div class="options">
+        <label class="option"><input type="radio" name="q13" value="small"> Nic konkrétního, jen drobné náznaky</label><label class="option"><input type="radio" name="q13" value="talk"> Sám/sama začal/a rozhovor nebo mě pozdravil/a</label><label class="option"><input type="radio" name="q13" value="help"> Přišel/přišla za mnou, pomohl/a mi nebo si pamatoval/a něco důležitého</label><label class="option"><input type="radio" name="q13" value="invite"> Navrhl/a, že něco podnikneme nebo budeme spolu</label><label class="option"><input type="radio" name="q13" value="many"> Více z uvedeného</label></div></div>
+      <div class="question"><h3>Jak se znáte?</h3><input name="context" type="text" placeholder="Například ze školy, kamarádi, kroužek…"></div>
+      <div class="question"><h3>Ještě něco, co se stalo a chceš zmínit?</h3><textarea name="details" placeholder="Například směje se mým vtipům, sám/sama za mnou chodí, napíše mi…"></textarea></div>
+    </div>
+    <div class="actions"><button type="submit" class="btn primary">✨ Vyhodnotit moje odpovědi</button><button type="reset" class="btn secondary">Vymazat</button></div>
+  </form>
+  <section class="card result" id="result" aria-live="polite">
+    <h2 id="resultTitle">💗 Tvoje kontextová analýza</h2><div id="resultBody"></div>
+    <div class="actions"><button class="btn secondary" onclick="window.print()">Uložit / vytisknout analýzu</button><button class="btn primary" onclick="resetQuiz()">Vyplnit znovu</button></div>
+  </section>
+  </div>
+  <footer>Výsledky nejsou důkazem toho, co někdo cítí. Nejjasnější odpověď přináší vzájemná, respektující komunikace.</footer>
+</div>
+<script>
+let chosenGender='', chosenMode='';
+function openMode(mode){chosenMode=mode;document.getElementById('startCard').style.display='none';document.getElementById('genderCard').style.display='none';document.getElementById('testContent').style.display='none';document.getElementById('storyContent').style.display='none';document.getElementById('guidedResult').style.display='none';document.getElementById('storyText').value='';
+ if(mode==='quiz'){document.getElementById('genderCard').style.display='block';document.querySelector('header h1').textContent='💗 Líbím se?';}
+ else {document.getElementById('storyContent').style.display='block';document.getElementById('guidedTitle').textContent=mode==='advice'?'🫶 Potřebuju poradit, co dál':'💬 Rozebrat situaci';document.getElementById('guidedSubtitle').textContent=mode==='advice'?'Napiš, co se děje, jak se v tom cítíš a s čím potřebuješ pomoct.':'Popiš konkrétní situaci, co se stalo, a co ti na tom vrtá hlavou.';document.getElementById('adviceExamples').style.display=mode==='advice'?'block':'none';document.querySelectorAll('#adviceExamples .scenario-btn').forEach(b=>b.classList.remove('selected'));document.querySelector('header h1').textContent=mode==='advice'?'🫶 Co dál?':'💬 Co se stalo?';}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function startQuiz(g){chosenGender=g;document.body.classList.toggle('theme-boy',g==='boy');document.body.classList.toggle('theme-girl',g==='girl');document.getElementById('genderCard').style.display='none';document.getElementById('testContent').style.display='block';document.querySelector('header h1').textContent=g==='boy'?'💗 Líbím se mu?':'💗 Líbím se jí?';const quiz=document.getElementById('quiz');quiz.innerHTML=quiz.innerHTML.replaceAll('on/ona','on').replaceAll('on/ona','on').replaceAll('on/ona','on');if(g==='boy'){quiz.innerHTML=quiz.innerHTML.replaceAll('mu/jí','mu').replaceAll('jeho/její','jeho').replaceAll('on/ona','on').replaceAll('sám/sama','sám').replaceAll('oslovil/a','oslovil').replaceAll('navrhl/a','navrhl').replaceAll('pomohl/a','pomohl').replaceAll('vyhledal/a','vyhledal').replaceAll('přátelský/á','přátelský').replaceAll('jiný/á','jiný').replaceAll('jistý/á','jistý').replaceAll('řekl/a','řekl').replaceAll('si všiml/a','si všiml').replaceAll('nedokážu posoudit','nedokážu posoudit');}else{quiz.innerHTML=quiz.innerHTML.replaceAll('mu/jí','jí').replaceAll('jeho/její','její').replaceAll('on/ona','ona').replaceAll('sám/sama','sama').replaceAll('oslovil/a','oslovila').replaceAll('navrhl/a','navrhla').replaceAll('pomohl/a','pomohla').replaceAll('vyhledal/a','vyhledala').replaceAll('přátelský/á','přátelská').replaceAll('jiný/á','jiná').replaceAll('jistý/á','jistá').replaceAll('řekl/a','řekla').replaceAll('si všiml/a','si všimla');}updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function backHome(){document.getElementById('nameCalcResult').style.display='none';document.getElementById('startCard').style.display='block';document.getElementById('genderCard').style.display='none';document.getElementById('testContent').style.display='none';document.getElementById('storyContent').style.display='none';document.getElementById('result').style.display='none';document.querySelector('header h1').textContent='💗 Líbím se?';chosenGender='';chosenMode='';document.body.classList.remove('theme-boy','theme-girl');window.scrollTo({top:0,behavior:'smooth'});}
+
+function chooseAdviceExample(button,text){const field=document.getElementById('storyText');field.value=text;document.querySelectorAll('#adviceExamples .scenario-btn').forEach(b=>b.classList.remove('selected'));button.classList.add('selected');field.focus();}
+function makeGuidedPrompt(){const story=document.getElementById('storyText').value.trim();if(!story){document.getElementById('storyText').focus();return;}const advice=chosenMode==='advice';const task=advice?'Pomoz mi promyslet možné další kroky, jak se zachovat citlivě a bez nátlaku.':'Rozebři situaci z více možných úhlů. Odděl pozorovatelná fakta od domněnek, nabídni několik vysvětlení a napiš, co z toho nejde s jistotou poznat.';const prompt=`Prosím, pomoz mi s touto situací. ${task}
+
+Situace:
+${story}
+
+Odpověz empaticky, realisticky a bez předstírání jistoty. Nevyvozuj pocity druhého člověka jen z jednoho signálu.`;const box=document.getElementById('guidedResult');box.innerHTML=`<h3>${advice?'Nápady na další kroky':'Možný rozbor situace'}</h3><p>Stránka funguje samostatně bez připojené AI. Připravila jsem ti proto text, který můžeš zkopírovat do ChatGPT a získat skutečný konverzační rozbor.</p><div class="prompt-box" id="promptText"></div><button class="btn primary" type="button" onclick="copyGuidedPrompt()">📋 Zkopírovat text pro rozbor</button>`;document.getElementById('promptText').textContent=prompt;box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function copyGuidedPrompt(){const text=document.getElementById('promptText').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('Text je zkopírovaný. Vlož ho do ChatGPT.')).catch(()=>alert('Označ text a zkopíruj ho ručně.'));}else alert('Označ text a zkopíruj ho ručně.');}
+const form=document.getElementById('quiz'), progress=document.getElementById('progress'), label=document.getElementById('progressLabel');
+function updateProgress(){let n=0;for(let i=1;i<=13;i++)if(form.querySelector(`[name="q${i}"]:checked`))n++;progress.style.width=(n/13*100)+'%';label.textContent=`Vyplněno ${n} z 13`}
+form.addEventListener('change',updateProgress);
+const pick=(n)=>form.querySelector(`[name="q${n}"]:checked`)?.value||'';
+function assessment(title,desc,level){return `<div class="result-item"><span class="tag">${level}</span><strong>${title}</strong><p>${desc}</p></div>`}
+function selectedText(n){return form.querySelector(`[name="q${n}"]:checked`)?.parentElement.textContent.trim()||'Bez odpovědi'}
+form.addEventListener('submit',e=>{e.preventDefault();
+const a=[...Array(13)].map((_,i)=>pick(i+1));
+const positive=(v,arr)=>arr.includes(v);
+let personal=positive(a[1],['questions','personal','remembers']);
+let initiative=positive(a[0],['both','them'])||positive(a[5],['later'])||positive(a[7],['sometimes','often']);
+let proximity=positive(a[2],['seek','repeated'])||positive(a[8],['opportunity','alone']);
+let eye=positive(a[3],['repeated','active']);
+let distinct=positive(a[4],['warmer','clearly']);
+let reciprocity=positive(a[5],['engage','later'])||positive(a[6],['both','starts','deep']);
+let consistency=positive(a[10],['repeat','steady']);
+let concrete=positive(a[12],['help','invite','many']);
+let alternatives=positive(a[11],['friendly','circumstances','bias']);
+let unsure= a.some((v,i)=>!v&&i<11);
+let indicators=[personal,initiative,proximity,eye,distinct,reciprocity,consistency,concrete].filter(Boolean).length;
+let titleText, summary;
+if(indicators>=6&&consistency&& (distinct||concrete||positive(a[8],['alone']))){
+ titleText='Je tu více opakovaných projevů osobního zájmu';
+ summary='Z tvých odpovědí vychází několik vzájemně se podporujících signálů: sám/sama se ozývá, snaží se být v kontaktu, zajímá se o tebe nebo dělá konkrétní kroky. To může odpovídat výraznější náklonnosti, případně romantickému zájmu. Samotné odpovědi ale nemohou potvrdit, co dotyčný člověk cítí.';
+}else if(indicators>=4){
+ titleText='Situace působí nadějně, ale zatím nejednoznačně';
+ summary='Popisuješ několik pozitivních projevů, které mohou znamenat, že je mu/jí s tebou dobře a má o tebe osobní zájem. Ještě není dost jasné, zda jde o romantické sympatie, blízké kamarádství nebo kombinaci.';
+}else if(indicators>=2){
+ titleText='Jsou tu některé pozitivní signály, zatím spíš slabší';
+ summary='Některé projevy mohou ukazovat na sympatie, ale zatím chybí dost vzájemné iniciativy nebo konkrétních a opakovaných kroků, aby šel udělat pevnější závěr.';
+}else{
+ titleText='Zatím není dost signálů pro jasnější závěr';
+ summary='Z tvých odpovědí se zatím nedá vyčíst výraznější vzorec osobního zájmu. To neznamená automaticky nezájem; možná se znáte krátce, kontakt je omezený nebo se city projevují jinak.';
+}
+if(alternatives)summary+=' Je zároveň důležité počítat s alternativami, které uvádíš – například přirozenou přátelskostí, společným prostředím nebo tím, že některé momenty mohou působit významněji, když se ti daný člověk líbí.';
+const sections=[
+assessment('Kdo se ozývá / začíná kontakt',positive(a[0],['them','both'])||positive(a[5],['later'])?'Kontakt podle tvých odpovědí není jen na tvé straně. Je dobré všímat si, jestli se sám/sama ozývá opakovaně, nejen jednou.':'Zatím není jasné, jestli se o kontakt snaží oba, nebo spíš ty.','Komunikace'),
+assessment('Osobní zájem',personal?'Otázky, zájem o tvoje názory nebo zapamatování detailů mohou ukazovat, že tě chce poznávat osobněji.':'Zatím nepopisuješ výrazný zájem o osobní témata. Může to být i tím, že na hlubší rozhovory nebyla příležitost.','Pozornost'),
+assessment('Vyhledávání blízkosti',proximity?'Opakované vyhledávání kontaktu nebo společného času je smysluplnější než náhodné setkání, zvlášť pokud má jiné možnosti.':'Zatím není jasné, zda cíleně vyhledává tvoji blízkost.','Společný čas'),
+assessment('Oční kontakt',eye?'Opakované pohledy mohou být jednou z indicií, ale samy o sobě nejsou spolehlivým důkazem sympatií.':'Oční kontakt není podle odpovědí výraznou indicií nebo ho nelze posoudit.','Neverbální signály'),
+assessment('Odlišnost vůči tobě',distinct?'Vnímáš, že se k tobě chová osobněji než k ostatním. Pokud je tento rozdíl skutečně pozorovatelný, může být důležitý.':'Rozdíl oproti ostatním zatím není jasný. To je jedna z věcí, které by pomohly situaci lépe pochopit.','Srovnání'),
+assessment('Vzájemnost komunikace',reciprocity?'Když kontakt rozvíjí i druhá strana, působí to vzájemněji. Záleží na tom, zda se to děje i bez tvého prvního kroku.':'Komunikace zatím může být méně vyvážená. Všímej si, zda má druhá strana prostor a sama chce kontakt rozvíjet.','Vzájemnost'),
+assessment('Konzistence',consistency?'Opakování v různých dnech a situacích je významnější než jednotlivý hezký moment.':'Zatím není dost jasné, jestli se projevy opakují stabilně.','Čas'),
+assessment('Konkrétní činy',concrete?'Pomoc, zapamatování detailů nebo návrh společné aktivity jsou konkrétnější než samotné pohledy.':'Zatím popisuješ spíše drobné signály než jasné konkrétní kroky.','Skutečné chování')
+].join('');
+let details=form.elements.details.value.trim(),ctx=form.elements.context.value.trim();
+let extras='';
+if(ctx)extras+=`<p><b>Kontext:</b> ${escapeHtml(ctx)}</p>`;
+if(details)extras+=`<p><b>Situace, které uvádíš:</b> ${escapeHtml(details)}</p>`;
+let weak=[];
+if(a[6]==='me'||a[6]==='none')weak.push('sám/sama nemusí často začínat psaní');
+if(a[4]==='same'||a[4]==='unsure'||a[4]==='compare')weak.push('zatím není jasný rozdíl oproti chování k ostatním');
+if(a[11])weak.push('počítáme s možnými alternativními vysvětleními');
+let conclusion=weak.length?`Co zůstává nejasné: ${weak.join('; ')}.`:'Největší jistotu přináší dlouhodobý vzorec a konkrétní, vzájemné chování.';
+// Personal narrative based on the actual selected answers, not a score or percentage.
+const positiveEvidence=[];
+if(initiative)positiveEvidence.push('kontakt nebo opětovné ozvání není jen z tvé strany');
+if(personal)positiveEvidence.push('projevuje zájem poznat tě osobněji');
+if(proximity)positiveEvidence.push('vyhledává příležitost být poblíž nebo trávit společný čas');
+if(distinct)positiveEvidence.push('vnímáš rozdíl v tom, jak se chová právě k tobě');
+if(reciprocity)positiveEvidence.push('kontakt se někdy rozvíjí i z druhé strany');
+if(consistency)positiveEvidence.push('signály se podle tebe opakují, nejsou jen jednorázové');
+if(concrete)positiveEvidence.push('objevují se konkrétní činy, nejen pohledy');
+const cautionEvidence=[];
+if(!initiative)cautionEvidence.push('zatím není jasné, jestli se oba snažíte ozývat');
+if(!personal)cautionEvidence.push('osobní zájem při rozhovorech není výrazný nebo se nedá dobře posoudit');
+if(!proximity)cautionEvidence.push('vyhledávání společné blízkosti není zatím zřetelné');
+if(!distinct)cautionEvidence.push('nevíš jistě, zda se k tobě chová jinak než k ostatním');
+if(!consistency)cautionEvidence.push('není zatím jasný dlouhodobý a opakovaný vzorec');
+if(!concrete)cautionEvidence.push('chybí výraznější konkrétní kroky');
+let situationText=positiveEvidence.length>=4
+ ? 'Celkově situace působí poměrně nadějně: nejde jen o jeden nenápadný signál, ale o několik různých projevů, které se mohou navzájem podporovat. Romantický zájem je jedna z možných interpretací, stále však není potvrzený.'
+ : positiveEvidence.length>=2
+ ? 'Situace má několik pozitivních momentů, ale zatím je potřeba číst je opatrně. Mohou ukazovat na sympatie či osobní zájem, stejně tak mohou souviset s přátelstvím nebo s tím, že si spolu dobře rozumíte.'
+ : positiveEvidence.length===1
+ ? 'Je tu alespoň jeden pozitivní moment, ale sám o sobě nestačí k závěru. Zatím bych ho brala jako drobnou indicii, ne jako potvrzení romantického zájmu.'
+ : 'Z odpovědí zatím nevychází výrazný vzorec, který by ukazoval na romantický zájem. To není automaticky odmítnutí — může být málo příležitostí, kontakt může být nový nebo se zájem projevuje jinak.';
+let evidenceText=positiveEvidence.length?`Ve prospěch sympatií mluví: ${positiveEvidence.join('; ')}.`:'Zatím se neobjevilo mnoho konkrétních indicií, které by podporovaly romantický výklad.';
+let uncertaintyText=cautionEvidence.length?`Co drží závěr otevřený: ${cautionEvidence.join('; ')}.`:'Z odpovědí je vidět poměrně konzistentní obraz; přesto city nelze odhadnout s jistotou jen podle chování.';
+let contextInterpretation=ctx?`V kontextu, který popisuješ (${escapeHtml(ctx)}), je dobré zohlednit, že prostředí může samo vytvářet příležitosti ke kontaktu.`:'';
+let detailsInterpretation=details?`Konkrétní situace, které jsi napsal/a, jsou důležitější než obecné dojmy. Ber je v úvahu jako jednotlivé příklady a sleduj, jestli se podobné chování opakuje i v dalších situacích.`:'';
+document.getElementById('resultBody').innerHTML=`<div class="summary"><span class="tag">Celkový pohled</span><h3>${titleText}</h3><p>${summary}</p><p><b>Jak situace působí:</b> ${situationText}</p><p><b>Co hraje ve prospěch sympatií:</b> ${evidenceText}</p><p><b>Co zatím není jisté:</b> ${uncertaintyText}</p><p>${conclusion}</p>${contextInterpretation?`<p>${contextInterpretation}</p>`:''}${detailsInterpretation?`<p>${detailsInterpretation}</p>`:''}</div><div class="result-grid">${sections}</div>${extras}<div class="summary"><b>Co můžeš udělat dál?</b><p>Nemusíš nic uspěchat ani testovat. Zkus nechat prostor přirozené vzájemné iniciativě, navrhnout nenucenou společnou aktivitu nebo si časem otevřeně a s respektem promluvit. Všímej si, jestli se cítíš dobře i ty a jestli je kontakt příjemný oběma.</p></div><div class="result-notice"><b>Malé upozornění:</b> Test nemůže s jistotou zjistit, co někdo cítí. Ber rozbor jako orientační zamyšlení nad situací, ne jako důkaz. Vychází jen z toho, co jsi popsal/a.</div>`;
+document.getElementById('resultTitle').textContent=chosenGender==='boy'?'💗 Analýza: Líbíš se mu?':'💗 Analýza: Líbíš se jí?';document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function resetQuiz(){form.reset();document.getElementById('result').style.display='none';document.getElementById('testContent').style.display='none';document.getElementById('genderCard').style.display='none';document.getElementById('startCard').style.display='block';document.querySelector('header h1').textContent='💗 Líbím se?';chosenGender='';chosenMode='';document.body.classList.remove('theme-boy','theme-girl');updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+
+function calculateNameMatch(){
+  const n1=document.getElementById('nameOne').value.trim(), n2=document.getElementById('nameTwo').value.trim();
+  const out=document.getElementById('nameCalcResult');
+  if(!n1||!n2){out.style.display='block';out.innerHTML='<p>Vyplň prosím obě jména. 💌</p>';return;}
+  // A repeatable, playful result based on the entered names; not a real relationship assessment.
+  const key=(n1.toLocaleLowerCase('cs-CZ')+'|'+n2.toLocaleLowerCase('cs-CZ')+'|'+document.getElementById('genderOne').value+'|'+document.getElementById('genderTwo').value);
+  let hash=0; for(let i=0;i<key.length;i++){hash=(hash*31+key.charCodeAt(i))>>>0;}
+  const score=40+(hash%61);
+  let headline,description;
+  if(score>=90){headline='✨ Jména mají pořádnou filmovou jiskru!';description='Kalkulačka vám vykouzlila velmi vysokou shodu — berte to s úsměvem a jako zábavnou hru.';}
+  else if(score>=75){headline='💗 Tohle zní jako milá dvojice!';description='Vyšlo vám hezké číslo. Ve skutečnosti ale nejvíc záleží na tom, jak se k sobě chováte a jestli je vám spolu dobře.';}
+  else if(score>=60){headline='🌷 Příjemná kombinace';description='Kalkulačka naznačuje sympatickou shodu. Číslo je jen hra — opravdové poznávání je mnohem zajímavější.';}
+  else {headline='🌈 Každá dvojice má svůj příběh';description='Nižší výsledek vůbec nic neznamená. Jména neurčují, jestli si dva lidé budou rozumět.';}
+  const examples=[['David a Victoria Beckhamovi','dlouholetý známý pár'],['Ryan Reynolds a Blake Lively','známý pár, který často sdílí humor'],['Tom Hanks a Rita Wilson','dlouholetý manželský pár']];
+  const pair=examples[hash%examples.length];
+  out.style.display='block';
+  out.innerHTML='<div style="font-size:28px">💞</div><div class="percent">'+score+' %</div><strong>'+escapeHtml(n1)+' + '+escapeHtml(n2)+'</strong><p><strong>'+headline+'</strong></p><p>'+description+'</p><div class="celebs">🌟 Pro inspiraci: '+pair[0]+' — '+pair[1]+'. Jejich příběh je jen příklad, ne měřítko pro vás.</div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+
+function showNameCalcView(){
+  document.querySelector('#startCard .mode-grid').style.display='none';
+  document.getElementById('nameCalcView').style.display='block';
+  document.getElementById('nameCalcResult').style.display='none';
+  document.querySelector('header h1').textContent='💞 Kalkulačka jmen';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToStartOptions(){
+  document.getElementById('nameCalcView').style.display='none';
+  document.querySelector('#startCard .mode-grid').style.display='grid';
+  document.querySelector('header h1').textContent='💗 Líbím se?';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body></html>
